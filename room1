@@ -1,0 +1,10 @@
+<html>
+<head></head>
+<body>
+<p>enter name</p>
+<input type="text"/>
+<p>enter pw</P>
+<input type="password"/>
+</body>
+</html>
+
