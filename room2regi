@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cura | Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #000b1d; color: white; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); width: 360px; text-align: center; }
+        .input-group { position: relative; width: 100%; margin: 10px 0; }
+        input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 5px; border: none; box-sizing: border-box; }
+        .toggle-password { position: absolute; right: 10px; top: 22px; cursor: pointer; color: #00d4ff; }
+        .btn { width: 100%; padding: 12px; background: #00d4ff; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        .error { color: #ff4757; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="color: #00d4ff;">Create Profile</h2>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<p class="error">{{ messages[0] }}</p>{% endif %}
+        {% endwith %}
+        <form method="POST">
+            <input type="text" name="username" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <label style="font-size: 11px; display: block; text-align: left;">Date of Birth:</label>
+            <input type="date" name="dob" required>
+            
+            <div class="input-group">
+                <input type="password" name="password" id="reg-password" placeholder="Password" required>
+                <i class="fa-solid fa-eye toggle-password" id="reg-eye"></i>
+            </div>
+
+            <button type="submit" class="btn">GET OTP</button>
+        </form>
+        <p>Already a member? <a href="/login" style="color:#00d4ff; text-decoration:none;">Login</a></p>
+    </div>
+
+    <script>
+        const regPass = document.querySelector("#reg-password");
+        const regEye = document.querySelector("#reg-eye");
+
+        regEye.addEventListener("click", function() {
+            const type = regPass.getAttribute("type") === "password" ? "text" : "password";
+            regPass.setAttribute("type", type);
+            this.classList.toggle("fa-eye-slash");
+        });
+    </script>
+</body>
+</html>
